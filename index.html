@@ -52,7 +52,7 @@ button{border:0;border-radius:14px;padding:13px 15px;color:#fff;font-weight:bold
 <div><label>فرمان</label><select id="steering"><option value="buttons">دکمه چپ و راست</option><option value="tap">لمس دو طرف صفحه</option></select></div>
 <div><label>گاز و ترمز</label><select id="pedals"><option value="buttons">دکمه جداگانه</option></select></div>
 </div>
-<p class="small">جاده شهری مستقیم و چهاربانده است. ترافیک زیاد در مسیر هم‌جهت حرکت می‌کند.</p>
+<p class="small">جاده شهری مستقیم و چهاربانده با ترافیک طبیعی و منظم.</p>
 <button class="primary" id="start">شروع رانندگی</button>
 </div></div>
 <div id="hud">
@@ -66,15 +66,15 @@ button{border:0;border-radius:14px;padding:13px 15px;color:#fff;font-weight:bold
 <script>
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 let W=0,H=0,dpr=1,playing=false,paused=false,carColor='#00c8ff',timeMode='day',weather='sun',steering='buttons';
-let speed=0,playerX=0,roadOffset=0,score=0,last=0,traffic=[],particles=[];
+let speed=0,playerX=0,roadOffset=0,score=0,last=0,traffic=[],crashTimer=0;
 const palette=['#00c8ff','#f4f4f4','#ff303d','#ffc400','#a855f7','#18c878','#111827','#ff7a18'];
 const colors=document.getElementById('colors');
 palette.forEach((c,i)=>{let b=document.createElement('button');b.className='swatch'+(i===0?' active':'');b.style.background=c;b.title=c;b.onclick=()=>{carColor=c;document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active')};colors.appendChild(b)});
 function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
 addEventListener('resize',resize);resize();
 function rand(a,b){return a+Math.random()*(b-a)}
-function newTraffic(){let lane=Math.floor(Math.random()*4);return {lane,z:rand(.05,.55),color:['#e8edf2','#e53b4c','#202b3a','#f0b52c','#3984d8','#555'][Math.floor(Math.random()*6)],kind:Math.random()<.25?'truck':'car',passed:false}}
-function reset(){speed=0;playerX=0;roadOffset=0;score=0;traffic=[];for(let i=0;i<13;i++)traffic.push(newTraffic());}
+function makeTraffic(i){return {lane:i%4,z:0.08+Math.floor(i/4)*0.25+Math.random()*0.07,color:['#e8edf2','#e53b4c','#202b3a','#f0b52c','#3984d8','#777'][Math.floor(Math.random()*6)],kind:Math.random()<.16?'truck':'car'};}
+function reset(){speed=0;playerX=0;roadOffset=0;score=0;crashTimer=0;traffic=[];for(let i=0;i<12;i++)traffic.push(makeTraffic(i));}
 function start(){timeMode=document.getElementById('time').value;weather=document.getElementById('weather').value;steering=document.getElementById('steering').value;reset();playing=true;paused=false;document.getElementById('menu').style.display='none';document.getElementById('pauseLayer').style.display='none';document.getElementById('hud').style.display='block';last=performance.now();requestAnimationFrame(loop)}
 document.getElementById('start').onclick=start;
 document.getElementById('pause').onclick=()=>{paused=true;document.getElementById('pauseLayer').style.display='flex'};
@@ -129,21 +129,38 @@ function drawWeather(dt){
  if(weather==='snow'){ctx.fillStyle='#fff';for(let i=0;i<45;i++){let x=(i*83+Math.sin(roadOffset*.01+i)*20)%W,y=(i*137+roadOffset*2)%H;ctx.beginPath();ctx.arc(x,y,1.5+(i%3),0,7);ctx.fill()}}
 }
 function draw(){
- drawBackground();drawRoad();let horizon=H*.48;
- // traffic sorted by depth
- traffic.sort((a,b)=>a.z-b.z);
- traffic.forEach(t=>{let y=horizon+t.z*(H-horizon),g=roadGeom(y),laneW=(g.r-g.l)/4,x=g.l+laneW*(t.lane+.5);let w=laneW*(.32+t.z*.42),h=w*(t.kind==='truck'?1.45:1.8);drawCar(x,y,w,h,t.color,t.kind,false)});
- let g=roadGeom(H*.91),laneW=(g.r-g.l)/4,px=g.l+laneW*(1.5+playerX);drawCar(px,H*.86,laneW*.72,laneW*1.05,carColor,'car',true);
+ drawBackground();drawRoad();
+ const horizon=H*.48;
+ // خودروهای ترافیک در چهار خط، با پرسپکتیو کنترل‌شده و سقف اندازه
+ traffic.slice().sort((a,b)=>a.z-b.z).forEach(t=>{
+  const y=horizon+t.z*(H-horizon),g=roadGeom(y),laneW=(g.r-g.l)/4;
+  const x=g.l+laneW*(t.lane+.5);
+  const scale=.22+t.z*.42;
+  const cw=Math.min(laneW*scale, W*.105, 54),ch=cw*(t.kind==='truck'?1.55:1.75);
+  drawCar(x,y,cw,ch,t.color,t.kind,false);
+ });
+ // ماشین بازیکن در لاین انتخاب‌شده با اندازه ثابت
+ const g=roadGeom(H*.88),laneW=(g.r-g.l)/4;
+ const playerLane=Math.max(0,Math.min(3,Math.floor(1.5+playerX+.5)));
+ const px=g.l+laneW*(playerLane+.5)+(playerX-(playerLane-1.5))*laneW*.55;
+ const carW=Math.min(W*.20, laneW*.72, 92),carH=carW*1.72;
+ drawCar(px,H*.86,carW,carH,carColor,'car',true);
  drawWeather();
+ if(crashTimer>0){ctx.fillStyle='#ff3030';ctx.font='bold 30px Tahoma';ctx.textAlign='center';ctx.fillText('تصادف!',W/2,H*.28)}
 }
 function loop(now){if(!playing||paused)return;let dt=Math.min((now-last)/16.67,2);last=now;
  if(gas)speed=Math.min(220,speed+1.25*dt);else speed=Math.max(0,speed-.25*dt);if(brake)speed=Math.max(0,speed-2.8*dt);
- if(left)playerX=Math.max(-1.35,playerX-.045*dt);if(right)playerX=Math.min(1.35,playerX+.045*dt);
- roadOffset+=speed*dt;traffic.forEach(t=>{t.z+=dt*(.002+speed*.000018);if(t.z>1.08){t.z=rand(-.15,.1);t.lane=Math.floor(Math.random()*4);t.color=['#e8edf2','#e53b4c','#202b3a','#f0b52c','#3984d8','#555'][Math.floor(Math.random()*6)];t.kind=Math.random()<.2?'truck':'car'}});
- // simple near-miss/collision slowdown
- let playerLane=Math.max(0,Math.min(3,Math.floor(1.5+playerX+.5)));
- for(let t of traffic){if(t.z>.86&&t.z<1.02&&t.lane===playerLane){speed=Math.max(0,speed-1.4*dt);}}
- document.getElementById('speed').textContent=Math.round(speed)+' KM/H';draw();requestAnimationFrame(loop)}
+ if(left)playerX=Math.max(-1.5,playerX-.045*dt);if(right)playerX=Math.min(1.5,playerX+.045*dt);
+ roadOffset+=speed*dt;
+ const playerLane=Math.max(0,Math.min(3,Math.floor(1.5+playerX+.5)));
+ if(crashTimer>0)crashTimer=Math.max(0,crashTimer-dt);
+ traffic.forEach(t=>{
+  t.z+=dt*(.0012+speed*.000012);
+  if(t.z>1.04){t.z=-.12-Math.random()*.25;t.lane=Math.floor(Math.random()*4);t.color=['#e8edf2','#e53b4c','#202b3a','#f0b52c','#3984d8','#777'][Math.floor(Math.random()*6)];t.kind=Math.random()<.16?'truck':'car';}
+  if(crashTimer<=0 && t.lane===playerLane && t.z>.84 && t.z<.96){speed=0;crashTimer=75;t.z=-.3-Math.random()*.2;t.lane=Math.floor(Math.random()*4);}
+ });
+ document.getElementById('speed').textContent=Math.round(speed)+' KM/H';draw();
+ requestAnimationFrame(loop)}
 // attractive idle menu backdrop
 function idle(){if(playing)return;drawBackground();drawRoad();drawCar(W/2,H*.86,W*.23,W*.25,'#00c8ff','car',true);roadOffset+=.4;requestAnimationFrame(idle)}
 idle();
