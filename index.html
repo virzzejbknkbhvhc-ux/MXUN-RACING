@@ -1,168 +1,42 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07111f">
-<title>MXUN RACING</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#07111f"><title>MXUN RACING</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;color:#fff;font-family:Tahoma,Arial}
-button,select{font:inherit}#game{position:fixed;inset:0;width:100%;height:100%;display:block;background:#111}
-.panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(180deg,#06101bdc,#07111ff2)}
-.card{width:min(100%,440px);max-height:94%;overflow:auto;background:linear-gradient(145deg,#17283c,#0b1727);border:1px solid #ffffff24;border-radius:25px;padding:22px;box-shadow:0 20px 60px #0009}
-.logo{text-align:center;font-size:32px;font-weight:1000;letter-spacing:2px;color:#7ee7ff;text-shadow:0 0 22px #00bfff66}
-.sub{text-align:center;color:#a8bed2;margin:7px 0 18px;font-size:13px}
-h2{font-size:17px;margin:17px 0 9px;color:#eaf7ff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-label{display:block;color:#a9c1d5;font-size:12px;margin:10px 0 5px}
-select{width:100%;padding:12px;border-radius:12px;background:#081522;color:white;border:1px solid #ffffff25}
-.colors{display:flex;gap:10px;flex-wrap:wrap}
-.swatch{width:35px;height:35px;border-radius:50%;border:3px solid #ffffff44;box-shadow:0 3px 8px #0008}
-.swatch.active{outline:2px solid #fff;outline-offset:3px}
-button{border:0;border-radius:14px;padding:13px 15px;color:#fff;font-weight:bold;background:#1b3650}
-.primary{width:100%;margin-top:19px;background:linear-gradient(90deg,#00a9d8,#2876ff);font-size:17px;box-shadow:0 8px 24px #007bff55}
-.small{font-size:12px;color:#9eb4c8;line-height:1.8}
-#hud{position:fixed;inset:0;pointer-events:none;display:none}
-.topbar{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}
-.pill{background:#071522c9;border:1px solid #ffffff24;border-radius:13px;padding:8px 12px;font-weight:bold;text-shadow:0 2px 3px #000}
-#speed{font-size:22px;color:#8ceaff}
-.controls{position:absolute;bottom:18px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:auto}
-.steer{display:flex;gap:10px}
-.ctrl{width:64px;height:64px;border-radius:50%;background:#102a40cc;border:2px solid #9edfff88;font-size:25px;touch-action:none;user-select:none}
-.pedals{display:flex;gap:10px;align-items:end}
-.pedal{width:66px;height:83px;border-radius:18px;background:#12334dcc;border:2px solid #9edfff88;font-size:14px;touch-action:none;user-select:none}
-#pause{pointer-events:auto;border-radius:12px;padding:8px 12px}
-#pauseLayer{display:none}
-@media(min-width:650px){.card{width:430px}.ctrl{width:72px;height:72px}}
-</style>
-</head>
-<body>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;color:white;font-family:Tahoma,Arial}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}.panel{position:fixed;inset:0;display:none;overflow:auto;background:linear-gradient(145deg,#07111f,#13243a);padding:16px 13px 28px;z-index:5}.panel.active{display:block}.wrap{max-width:650px;margin:auto}.brand{text-align:center;font-size:29px;font-weight:900;color:#67e8f9;margin:12px}.sub{text-align:center;color:#b8c7d9;margin-bottom:16px}.card{background:#102238;border:1px solid #28415e;border-radius:15px;padding:13px;margin:9px 0}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}button{border:0;border-radius:11px;padding:12px 14px;background:#18a7bd;color:#00141b;font-weight:800;font-size:14px}button.secondary{background:#263e59;color:white}button.gold{background:#f5bf45;color:#251900}.big{width:100%;padding:15px;font-size:18px;margin:7px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:#091827;border-radius:11px;padding:10px;text-align:center}.stat b{display:block;color:#67e8f9;font-size:19px;margin-top:5px}.pill{background:#19364c;border-radius:20px;padding:6px 10px;font-size:12px}input{width:100%;background:#071522;border:1px solid #38516d;border-radius:10px;color:white;padding:13px;font-size:16px;margin:7px 0}.cargrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:55vh;overflow:auto;margin-top:10px}.car{background:#091827;border:1px solid #29415b;border-radius:12px;padding:9px;text-align:center}.swatch{height:25px;border-radius:7px;margin-bottom:7px}.small{font-size:12px;color:#a8bbce;line-height:1.8}#hud{position:fixed;z-index:2;top:8px;left:7px;right:7px;display:none;pointer-events:none}.hudrow{display:flex;justify-content:space-between;gap:4px}.hudbox{background:#071522df;border:1px solid #ffffff26;border-radius:9px;padding:7px;font-size:11px}#controls{position:fixed;z-index:3;bottom:12px;left:0;right:0;display:none;justify-content:space-between;padding:0 12px;pointer-events:none}.ctrlgroup{display:flex;gap:8px;pointer-events:auto}.ctrl{width:62px;height:62px;border-radius:50%;background:#d9f6ffdf;color:#09202a;font-size:21px;border:3px solid #fff8;touch-action:none}#toast{position:fixed;z-index:8;top:22%;left:50%;transform:translateX(-50%);background:#102b40;padding:12px 17px;border:1px solid #67e8f9;border-radius:12px;display:none;text-align:center;white-space:nowrap}
+</style></head><body>
 <canvas id="game"></canvas>
-<div class="panel" id="menu"><div class="card">
-<div class="logo">MXUN RACING</div><div class="sub">CITY DRIVE • MOBILE EDITION</div>
-<h2>تنظیمات مسابقه</h2>
-<div class="grid">
-<div><label>زمان بازی</label><select id="time"><option value="day">روز</option><option value="night">شب</option></select></div>
-<div><label>آب‌وهوا</label><select id="weather"><option value="sun">آفتابی</option><option value="rain">بارانی</option><option value="snow">برفی</option></select></div>
-</div>
-<h2>انتخاب رنگ ماشین</h2>
-<div class="colors" id="colors"></div>
-<h2>کنترل‌ها</h2>
-<div class="grid">
-<div><label>فرمان</label><select id="steering"><option value="buttons">دکمه چپ و راست</option><option value="tap">لمس دو طرف صفحه</option></select></div>
-<div><label>گاز و ترمز</label><select id="pedals"><option value="buttons">دکمه جداگانه</option></select></div>
-</div>
-<p class="small">جاده شهری مستقیم و چهاربانده با ترافیک طبیعی و منظم.</p>
-<button class="primary" id="start">شروع رانندگی</button>
-</div></div>
-<div id="hud">
- <div class="topbar"><div class="pill" id="speed">0 KM/H</div><div class="pill"><button id="pause">Ⅱ مکث</button></div></div>
- <div class="controls">
-  <div class="steer"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div>
-  <div class="pedals"><button class="pedal" id="brake">ترمز</button><button class="pedal" id="gas">گاز</button></div>
- </div>
-</div>
-<div class="panel" id="pauseLayer"><div class="card" style="text-align:center"><div class="logo">PAUSED</div><p>بازی متوقف شده است</p><button class="primary" id="resume">ادامه بازی</button><button style="width:100%;margin-top:9px" id="home">بازگشت به منو</button></div></div>
+<div id="hud"><div class="hudrow"><div class="hudbox">مرحله <b id="stage">1</b>/10000</div><div class="hudbox">زمان <b id="time">90</b></div><div class="hudbox">سرعت <b id="speed">0</b></div><div class="hudbox">🪙 <b id="coins">500</b></div></div></div>
+<div id="controls"><div class="ctrlgroup"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div><div class="ctrlgroup"><button class="ctrl" id="brake">▼</button><button class="ctrl" id="gas">▲</button></div></div><div id="toast"></div>
+<section class="panel active" id="home"><div class="wrap"><div class="brand">MXUN RACING</div><div class="sub">مسابقه خیابانی از نمای بالا</div><div class="card stats"><div class="stat">مرحله<b id="homeStage">1</b></div><div class="stat">سکه<b id="homeCoins">500</b></div><div class="stat">رکورد<b id="homeRecord">0</b></div></div><button class="big" id="play">شروع رانندگی</button><div class="row"><button class="secondary" id="garageBtn">🚘 نمایشگاه ماشین‌ها</button><button class="secondary" id="codesBtn">🎟️ کد جایزه</button></div><div class="card small">هر مرحله ۹۰ ثانیه است؛ پایان زمان یعنی مرحله بعد و ۵۰ سکه جایزه. سرعت هر ۲۰ ثانیه ۲۰ واحد افزایش پیدا می‌کند.</div></div></section>
+<section class="panel" id="garage"><div class="wrap"><div class="row"><button class="secondary" id="backGarage">برگشت</button><span class="pill">🪙 <b id="garageCoins">500</b></span></div><div class="brand">نمایشگاه ماشین</div><div class="sub">۱۰۰ مدل متفاوت: ایرانی، خارجی، کلاسیک، آفرودی و اسپرت</div><input id="carSearch" placeholder="جستجوی ماشین..."><div class="cargrid" id="carGrid"></div></div></section>
+<section class="panel" id="codes"><div class="wrap"><button class="secondary" id="backCodes">برگشت</button><div class="brand">کدهای جایزه سکه</div><div class="sub">۱۰ کد؛ هر کد فقط یک بار قابل استفاده است.</div><div class="card small">کدها را دقیقاً مثل نمونه وارد کن. جایزه‌ها به حساب سکه اضافه می‌شوند.</div><input id="codeInput" placeholder="کد جایزه"><button class="big" id="redeem">ثبت کد</button><div class="card small">کدهای سکه: VIP، MXUN، RACING، GOLD، PRO، KING، SPEED، DRIFT، TURBO، LEGEND<br>۳۰ کد ماشین: CAR001 تا CAR030</div></div></section>
+<section class="panel" id="pause"><div class="wrap"><div class="brand">توقف بازی</div><button class="big" id="resume">ادامه</button><button class="big secondary" id="homeBtn">بازگشت به منو</button></div></section>
 <script>
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-let W=0,H=0,dpr=1,playing=false,paused=false,carColor='#00c8ff',timeMode='day',weather='sun',steering='buttons';
-let speed=0,playerX=0,roadOffset=0,score=0,last=0,traffic=[],crashTimer=0;
-const palette=['#00c8ff','#f4f4f4','#ff303d','#ffc400','#a855f7','#18c878','#111827','#ff7a18'];
-const colors=document.getElementById('colors');
-palette.forEach((c,i)=>{let b=document.createElement('button');b.className='swatch'+(i===0?' active':'');b.style.background=c;b.title=c;b.onclick=()=>{carColor=c;document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active')};colors.appendChild(b)});
-function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-addEventListener('resize',resize);resize();
-function rand(a,b){return a+Math.random()*(b-a)}
-function makeTraffic(i){return {lane:i%4,z:0.08+Math.floor(i/4)*0.25+Math.random()*0.07,color:['#e8edf2','#e53b4c','#202b3a','#f0b52c','#3984d8','#777'][Math.floor(Math.random()*6)],kind:Math.random()<.16?'truck':'car'};}
-function reset(){speed=0;playerX=0;roadOffset=0;score=0;crashTimer=0;traffic=[];for(let i=0;i<12;i++)traffic.push(makeTraffic(i));}
-function start(){timeMode=document.getElementById('time').value;weather=document.getElementById('weather').value;steering=document.getElementById('steering').value;reset();playing=true;paused=false;document.getElementById('menu').style.display='none';document.getElementById('pauseLayer').style.display='none';document.getElementById('hud').style.display='block';last=performance.now();requestAnimationFrame(loop)}
-document.getElementById('start').onclick=start;
-document.getElementById('pause').onclick=()=>{paused=true;document.getElementById('pauseLayer').style.display='flex'};
-document.getElementById('resume').onclick=()=>{paused=false;document.getElementById('pauseLayer').style.display='none';last=performance.now();requestAnimationFrame(loop)};
-document.getElementById('home').onclick=()=>{playing=false;document.getElementById('pauseLayer').style.display='none';document.getElementById('hud').style.display='none';document.getElementById('menu').style.display='flex'};
-let gas=false,brake=false,left=false,right=false;
-function hold(id,fn){let e=document.getElementById(id);e.addEventListener('pointerdown',ev=>{ev.preventDefault();fn(true)});['pointerup','pointercancel','pointerleave'].forEach(t=>e.addEventListener(t,()=>fn(false)))}
-hold('gas',v=>gas=v);hold('brake',v=>brake=v);hold('left',v=>left=v);hold('right',v=>right=v);
-canvas.addEventListener('pointerdown',e=>{if(steering==='tap'&&playing&&!paused){if(e.clientX<W*.45)left=true;else if(e.clientX>W*.55)right=true}});
-canvas.addEventListener('pointerup',()=>{if(steering==='tap'){left=false;right=false}});
-function poly(points,fill){ctx.fillStyle=fill;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()}
-function roadGeom(y){let t=y/H;let half=W*(.10+.47*t);let cx=W/2;return {l:cx-half,r:cx+half,cx,half}}
-function drawCar(x,y,w,h,color,kind='car',player=false){
- ctx.save();ctx.translate(x,y);
- // shadow
- ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(0,h*.42,w*.62,h*.16,0,0,Math.PI*2);ctx.fill();
- // wheels
- ctx.fillStyle='#080b10';for(let s of [-1,1]){ctx.fillRect(s*w*.42-w*.09,-h*.05,w*.18,h*.43);ctx.fillRect(s*w*.42-w*.09,h*.30,w*.18,h*.27)}
- // body silhouette
- poly([[-w*.47,h*.28],[-w*.5,-h*.08],[-w*.38,-h*.37],[-w*.25,-h*.48],[w*.25,-h*.48],[w*.38,-h*.37],[w*.5,-h*.08],[w*.47,h*.28],[w*.34,h*.43],[-w*.34,h*.43]],color);
- // glass
- poly([[-w*.29,-h*.34],[w*.29,-h*.34],[w*.39,-h*.08],[-w*.39,-h*.08]],'#162b3b');
- poly([[-w*.33,-h*.03],[w*.33,-h*.03],[w*.31,h*.16],[-w*.31,h*.16]],'#233d50');
- // hood highlights / lights
- ctx.fillStyle='#ffffff38';ctx.fillRect(-w*.32,h*.20,w*.64,h*.025);
- ctx.fillStyle=player?'#fff':'#ff3434';ctx.fillRect(-w*.37,h*.29,w*.18,h*.065);ctx.fillRect(w*.19,h*.29,w*.18,h*.065);
- ctx.fillStyle='#ffffff55';ctx.fillRect(-w*.08,-h*.39,w*.16,h*.04);
- if(kind==='truck'){ctx.fillStyle='#d5e0e8';ctx.fillRect(-w*.38,-h*.43,w*.76,h*.42)}
- ctx.restore();
-}
-function drawBackground(){
- let night=timeMode==='night';let sky=ctx.createLinearGradient(0,0,0,H*.55);sky.addColorStop(0,night?'#071326':'#68b9e8');sky.addColorStop(1,night?'#24334a':'#d6efff');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
- if(!night){ctx.fillStyle='#fff4bd';ctx.beginPath();ctx.arc(W*.82,H*.12,24,0,7);ctx.fill()}
- else{ctx.fillStyle='#fff4bd';ctx.beginPath();ctx.arc(W*.82,H*.12,17,0,7);ctx.fill()}
- // skyline
- for(let i=0;i<18;i++){let bw=W/13, x=i*bw-(roadOffset*.15%bw),bh=H*(.10+((i*37)%9)/70);ctx.fillStyle=night?'#101e31':'#7b9bad';ctx.fillRect(x,H*.48-bh,bw*.82,bh);ctx.fillStyle=night?'#ffd66a':'#d5e7ee';for(let yy=H*.49-bh+8;yy<H*.47;yy+=14)for(let xx=x+7;xx<x+bw*.7;xx+=13)ctx.fillRect(xx,yy,5,6)}
- // sidewalk and grass
- ctx.fillStyle=night?'#182638':'#84999b';ctx.fillRect(0,H*.49,W,H*.51);
-}
-function drawRoad(){
- let horizon=H*.48;let top=roadGeom(horizon),bottom=roadGeom(H);
- ctx.fillStyle=weather==='snow'?'#d8e2e8':(timeMode==='night'?'#252d38':'#3e454b');ctx.beginPath();ctx.moveTo(top.l,horizon);ctx.lineTo(top.r,horizon);ctx.lineTo(bottom.r,H);ctx.lineTo(bottom.l,H);ctx.closePath();ctx.fill();
- // shoulder
- ctx.strokeStyle='#e8e8e8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(top.l,horizon);ctx.lineTo(bottom.l,H);ctx.moveTo(top.r,horizon);ctx.lineTo(bottom.r,H);ctx.stroke();
- // lane dashes 4 lanes same direction
- for(let lane=1;lane<4;lane++){let xTop=top.l+(top.r-top.l)*lane/4,xBot=bottom.l+(bottom.r-bottom.l)*lane/4;
-  for(let i=0;i<15;i++){let z=((i/15+roadOffset*.001)%1),y=horizon+z*(H-horizon),g=roadGeom(y),x=g.l+(g.r-g.l)*lane/4;let dash=4+z*28;ctx.strokeStyle=timeMode==='night'?'#e4e9ec':'#d8dadd';ctx.lineWidth=1+z*3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+dash);ctx.stroke()}
- }
-}
-function drawWeather(dt){
- if(weather==='rain'){ctx.strokeStyle='#b8dfff88';ctx.lineWidth=1;for(let i=0;i<70;i++){let x=(i*97+roadOffset*2)%W,y=(i*173+roadOffset*5)%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-5,y+13);ctx.stroke()}}
- if(weather==='snow'){ctx.fillStyle='#fff';for(let i=0;i<45;i++){let x=(i*83+Math.sin(roadOffset*.01+i)*20)%W,y=(i*137+roadOffset*2)%H;ctx.beginPath();ctx.arc(x,y,1.5+(i%3),0,7);ctx.fill()}}
-}
-function draw(){
- drawBackground();drawRoad();
- const horizon=H*.48;
- // خودروهای ترافیک در چهار خط، با پرسپکتیو کنترل‌شده و سقف اندازه
- traffic.slice().sort((a,b)=>a.z-b.z).forEach(t=>{
-  const y=horizon+t.z*(H-horizon),g=roadGeom(y),laneW=(g.r-g.l)/4;
-  const x=g.l+laneW*(t.lane+.5);
-  const scale=.22+t.z*.42;
-  const cw=Math.min(laneW*scale, W*.105, 54),ch=cw*(t.kind==='truck'?1.55:1.75);
-  drawCar(x,y,cw,ch,t.color,t.kind,false);
- });
- // ماشین بازیکن در لاین انتخاب‌شده با اندازه ثابت
- const g=roadGeom(H*.88),laneW=(g.r-g.l)/4;
- const playerLane=Math.max(0,Math.min(3,Math.floor(1.5+playerX+.5)));
- const px=g.l+laneW*(playerLane+.5)+(playerX-(playerLane-1.5))*laneW*.55;
- const carW=Math.min(W*.20, laneW*.72, 92),carH=carW*1.72;
- drawCar(px,H*.86,carW,carH,carColor,'car',true);
- drawWeather();
- if(crashTimer>0){ctx.fillStyle='#ff3030';ctx.font='bold 30px Tahoma';ctx.textAlign='center';ctx.fillText('تصادف!',W/2,H*.28)}
-}
-function loop(now){if(!playing||paused)return;let dt=Math.min((now-last)/16.67,2);last=now;
- if(gas)speed=Math.min(220,speed+1.25*dt);else speed=Math.max(0,speed-.25*dt);if(brake)speed=Math.max(0,speed-2.8*dt);
- if(left)playerX=Math.max(-1.5,playerX-.045*dt);if(right)playerX=Math.min(1.5,playerX+.045*dt);
- roadOffset+=speed*dt;
- const playerLane=Math.max(0,Math.min(3,Math.floor(1.5+playerX+.5)));
- if(crashTimer>0)crashTimer=Math.max(0,crashTimer-dt);
- traffic.forEach(t=>{
-  t.z+=dt*(.0012+speed*.000012);
-  if(t.z>1.04){t.z=-.12-Math.random()*.25;t.lane=Math.floor(Math.random()*4);t.color=['#e8edf2','#e53b4c','#202b3a','#f0b52c','#3984d8','#777'][Math.floor(Math.random()*6)];t.kind=Math.random()<.16?'truck':'car';}
-  if(crashTimer<=0 && t.lane===playerLane && t.z>.84 && t.z<.96){speed=0;crashTimer=75;t.z=-.3-Math.random()*.2;t.lane=Math.floor(Math.random()*4);}
- });
- document.getElementById('speed').textContent=Math.round(speed)+' KM/H';draw();
- requestAnimationFrame(loop)}
-// attractive idle menu backdrop
-function idle(){if(playing)return;drawBackground();drawRoad();drawCar(W/2,H*.86,W*.23,W*.25,'#00c8ff','car',true);roadOffset+=.4;requestAnimationFrame(idle)}
-idle();
-</script>
-</body></html>
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);function resize(){W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('mxun_'+k))??d}catch{return d}};
+let coins=get('coins',500),stage=get('stage',1),record=get('record',0),owned=get('owned',[0]),selected=get('selected',0),used=get('used',[]);
+const names=['پراید ۱۳۱','پراید ۱۱۱','تیبا','تیبا ۲','ساینا','کوییک','شاهین','اطلس','سمند LX','سمند سورن','دنا','دنا پلاس','پژو ۲۰۶','پژو ۲۰۷','پژو ۲۰۸','پژو ۴۰۵','پژو پارس','پژو ۴۰۷','رانا','تارا','ری‌را','رنو تندر ۹۰','رنو ساندرو','رنو مگان','رنو کپچر','پیکان','آریسان','زامیاد نیسان','مزدا ۳۲۳','مزدا ۳','بهمن فیدلیتی','دیگنیتی','هایما S7','جک J4','جک S5','KMC T8','فونیکس تیگو ۸','ام‌وی‌ام X22','ام‌وی‌ام ۵۳۰','چری آریزو ۶','Toyota Corolla','Toyota Camry','Toyota Supra','Toyota GR86','Toyota Land Cruiser','Toyota Hilux','Toyota Prius','Honda Civic Type R','Honda NSX','Honda Accord','Nissan GT-R','Nissan 370Z','Nissan Silvia S15','Nissan Patrol','Mazda RX-7','Mazda MX-5','Subaru WRX STI','Mitsubishi Lancer Evo','Mitsubishi Pajero','Lexus LFA','BMW M3','BMW M4','BMW M5','BMW i8','Mercedes C63 AMG','Mercedes E63 AMG','Mercedes G63','Audi R8','Audi RS7','Volkswagen Golf GTI','Porsche 911 GT3','Porsche Taycan','Ford Mustang','Ford GT','Chevrolet Camaro','Dodge Charger','Dodge Challenger','Jeep Wrangler','Land Rover Defender','Range Rover Sport','Ferrari 488','Ferrari F8 Tributo','Ferrari SF90','Lamborghini Huracan','Lamborghini Aventador','Lamborghini Urus','Bugatti Chiron','Bugatti Veyron','McLaren 720S','McLaren P1','Koenigsegg Jesko','Pagani Huayra','Aston Martin Vantage','Aston Martin DB11','Maserati MC20','Alfa Romeo Giulia','Jaguar F-Type','Volvo 240 Classic','Mercedes 300SL Classic','Porsche 356 Classic'];
+const colors=['#f43f5e','#38bdf8','#facc15','#a78bfa','#22c55e','#f97316','#e5e7eb','#64748b','#ec4899','#14b8a6'];
+const cars=names.map((name,i)=>({id:i,name,color:colors[i%colors.length],price:i===0?0:300+i*125,category:i<40?'ایرانی':i>=90?'کلاسیک':'خارجی / اسپرت'}));
+const coinCodes={VIP:1000000,MXUN:500000,RACING:250000,GOLD:200000,PRO:150000,KING:100000,SPEED:75000,DRIFT:50000,TURBO:25000,LEGEND:10000};
+function save(){for(const [k,v] of Object.entries({coins,stage,record,owned,selected,used}))localStorage.setItem('mxun_'+k,JSON.stringify(v))}
+function stats(){$('homeStage').textContent=stage;$('homeCoins').textContent=coins.toLocaleString('en-US');$('homeRecord').textContent=record;$('garageCoins').textContent=coins.toLocaleString('en-US');$('coins').textContent=coins.toLocaleString('en-US');$('stage').textContent=stage}
+function panel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$(id).classList.add('active')}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2100)}
+function renderCars(){let q=$('carSearch').value.toLowerCase();$('carGrid').innerHTML=cars.filter(c=>c.name.toLowerCase().includes(q)).map(c=>`<div class="car"><div class="swatch" style="background:${c.color}"></div><b>${c.name}</b><div class="small">${c.category}<br>${owned.includes(c.id)?(selected===c.id?'انتخاب شده':'خریداری شده'):c.price.toLocaleString('en-US')+' 🪙'}</div><button style="width:100%;margin-top:7px" onclick="chooseCar(${c.id})">${owned.includes(c.id)?'انتخاب':'خرید'}</button></div>`).join('')}
+window.chooseCar=id=>{let c=cars[id];if(!owned.includes(id)){if(coins<c.price){toast('سکه کافی نداری');return}coins-=c.price;owned.push(id)}selected=id;save();stats();renderCars();toast('ماشین انتخاب شد')};
+function redeemCode(){let code=$('codeInput').value.trim().toUpperCase();if(used.includes(code)){toast('این کد قبلاً استفاده شده');return}if(Object.prototype.hasOwnProperty.call(coinCodes,code)){coins+=coinCodes[code];used.push(code);save();stats();toast('+'+coinCodes[code].toLocaleString('en-US')+' سکه جایزه گرفتی!');$('codeInput').value='';return}let m=code.match(/^CAR(\d{3})$/),n=m?Number(m[1]):0;if(n>=1&&n<=30){let id=70+n-1;if(id>=cars.length)id=cars.length-1;if(!owned.includes(id))owned.push(id);used.push(code);save();stats();toast('ماشین ویژه آزاد شد: '+cars[id].name);$('codeInput').value='';return}toast('کد معتبر نیست')}
+$('redeem').onclick=redeemCode;$('codeInput').addEventListener('keydown',e=>{if(e.key==='Enter')redeemCode()});
+$('carSearch').addEventListener('input',renderCars);$('garageBtn').onclick=()=>{renderCars();panel('garage')};$('codesBtn').onclick=()=>panel('codes');$('backGarage').onclick=$('backCodes').onclick=()=>{stats();panel('home')};
+let running=false,paused=false,elapsed=0,stageTime=90,playerX=0,traffic=[],last=0,steer=0,gas=false,brake=false;
+function resetTraffic(){traffic=[];for(let i=0;i<3;i++)traffic.push({lane:Math.floor(Math.random()*4),y:-Math.random()*H*1.7-80,speed:30+Math.random()*35,color:colors[(i+3)%colors.length]})}resetTraffic();
+function road(){let rw=Math.min(W*.82,520),x=(W-rw)/2;ctx.fillStyle='#252d38';ctx.fillRect(x,0,rw,H);ctx.fillStyle='#66717c';ctx.fillRect(x,0,5,H);ctx.fillRect(x+rw-5,0,5,H);ctx.strokeStyle='#e7e7e7';ctx.lineWidth=3;ctx.setLineDash([34,30]);for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(x+rw*i/4,0);ctx.lineTo(x+rw*i/4,H);ctx.stroke()}ctx.setLineDash([]);ctx.fillStyle='#1b3a2a';ctx.fillRect(0,0,x,H);ctx.fillRect(x+rw,0,W-x-rw,H);return{x,rw,lw:rw/4}}
+function drawCar(x,y,w,h,color){ctx.save();ctx.translate(x,y);ctx.fillStyle='#0008';ctx.fillRect(-w*.48,-h*.43,w*.96,h*.9);ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-w/2,-h/2,w,h,w*.18);ctx.fill();ctx.fillStyle='#b9e8f5';ctx.beginPath();ctx.roundRect(-w*.32,-h*.24,w*.64,h*.28,w*.08);ctx.fill();ctx.fillStyle='#162a38';ctx.fillRect(-w*.32,h*.12,w*.64,h*.22);ctx.fillStyle='#fff3c4';ctx.fillRect(-w*.38,-h*.48,w*.22,h*.07);ctx.fillRect(w*.16,-h*.48,w*.22,h*.07);ctx.restore()}
+function draw(){ctx.clearRect(0,0,W,H);let r=road();traffic.forEach(t=>drawCar(r.x+r.lw*(t.lane+.5),t.y,Math.min(r.lw*.48,44),Math.min(r.lw*.9,76),t.color));drawCar(r.x+r.rw*(.125+playerX*.75),H*.78,Math.min(r.lw*.62,56),Math.min(r.lw*1.18,88),cars[selected].color)}
+function loop(ts){if(!running||paused)return;let dt=Math.min((ts-last)/1000||0,.05);last=ts;elapsed+=dt;stageTime-=dt;let speed=100+Math.floor(elapsed/20)*20;if(gas)speed+=35;if(brake)speed=Math.max(35,speed-55);$('speed').textContent=Math.round(speed);$('time').textContent=Math.max(0,Math.ceil(stageTime));let r=road();playerX=Math.max(0,Math.min(1,playerX+steer*dt*.85));traffic.forEach(t=>{t.y+=(speed*.65-t.speed)*dt*1.6;if(t.y>H+100){t.y=-100-Math.random()*220;t.lane=Math.floor(Math.random()*4)}});let px=r.x+r.rw*(.125+playerX*.75),py=H*.78;for(let t of traffic){let tx=r.x+r.lw*(t.lane+.5);if(Math.abs(tx-px)<r.lw*.35&&Math.abs(t.y-py)<55){toast('تصادف! مراقب باش');t.y=-160;t.lane=Math.floor(Math.random()*4)}}if(stageTime<=0){stageTime=90;elapsed=0;if(stage<10000)stage++;coins+=50;record=Math.max(record,stage);save();stats();toast('مرحله بعد! +۵۰ سکه')}draw();requestAnimationFrame(loop)}
+function start(){panel('home');running=true;paused=false;elapsed=0;stageTime=90;last=performance.now();$('hud').style.display='block';$('controls').style.display='flex';requestAnimationFrame(loop)}
+$('play').onclick=start;$('resume').onclick=()=>{paused=false;last=performance.now();panel('home');requestAnimationFrame(loop)};$('homeBtn').onclick=()=>{running=false;paused=false;$('hud').style.display='none';$('controls').style.display='none';stats();panel('home')};
+function hold(id,fn){let e=$(id);e.addEventListener('pointerdown',x=>{x.preventDefault();fn(true)});['pointerup','pointercancel','pointerleave'].forEach(v=>e.addEventListener(v,()=>fn(false)))}
+hold('left',v=>steer=v?-1:(steer===-1?0:steer));hold('right',v=>steer=v?1:(steer===1?0:steer));hold('gas',v=>gas=v);hold('brake',v=>brake=v);
+canvas.addEventListener('click',()=>{if(running&&!paused){paused=true;panel('pause')}});stats();draw();
+</script></body></html>
