@@ -4,232 +4,186 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#07111f">
-<title>MXUN RACING</title>
+<title>MXUN RACING ULTIMATE</title>
 <style>
-*{box-sizing:border-box}
-:root{--bg:#07111f;--panel:#101e31;--line:#34516e;--accent:#70d6ff;--button:#08a6d8}
-body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial;overflow:hidden}
-body.dark{--bg:#000;--panel:#080808;--line:#333;--accent:#ddd;--button:#292929}
-#game{position:fixed;inset:0;background:#245b39}
-canvas{display:block;width:100%;height:100%}
-.panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:#06101eef;overflow:auto;z-index:5}
-body.dark .panel{background:#000e}
-.card{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 15px 60px #0009;max-height:95vh;overflow:auto}
-h1{text-align:center;color:var(--accent);margin:5px}
-p{color:#c7d7e8;line-height:1.8}
-button,input{font:inherit;border:0;border-radius:11px;padding:12px;background:#1d3854;color:white}
-button{background:var(--button);font-weight:bold;margin:4px;cursor:pointer}
-.secondary{background:#29415b}
-.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1;min-width:85px}
-label{display:block;margin:11px 0 5px;color:#a9c8df}
-.hidden{display:none!important}
-.small{font-size:12px;color:#9db4c9}
-.carname{font-size:18px;color:var(--accent);font-weight:bold}
-.coins{color:#ffd34d;font-weight:bold}
-.shopitem{background:#172c43;border:1px solid var(--line);border-radius:13px;padding:11px;margin:7px 0}
-.shopitem .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-#shopList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-#hud{position:fixed;top:9px;left:8px;right:8px;display:none;justify-content:space-between;pointer-events:none;text-shadow:0 2px 5px #000;font-weight:bold;z-index:2;gap:5px;font-size:13px}
-#controls{position:fixed;bottom:12px;left:0;right:0;display:none;justify-content:space-between;padding:0 18px;z-index:3}
-#controls button{width:82px;height:68px;font-size:25px;background:#102f4ddd;touch-action:none}
-#message{min-height:24px;color:#ffd66b;font-size:13px}
-.codebox{display:flex;gap:6px}
-.codebox input{min-width:0;flex:1;text-transform:uppercase}
-.pill{background:#203a54;border-radius:20px;padding:4px 8px;font-size:11px;color:#b8d5e9}
-@media(max-width:390px){#shopList{grid-template-columns:1fr}.card{padding:12px}#hud{font-size:11px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;color:#fff;font-family:Tahoma,Arial}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:11px 15px;background:#0da8ed;color:#fff;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.97)}button.secondary{background:#30465d}
+#game{position:fixed;inset:0;display:none;background:#142b36}canvas{width:100%;height:100%;display:block}
+#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.pill{background:#061421cc;border:1px solid #ffffff35;border-radius:11px;padding:8px 10px;font-size:13px;font-weight:bold;text-shadow:0 1px 3px #000}
+#controls{position:absolute;bottom:15px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 15px;pointer-events:none}
+#controls button{pointer-events:auto;touch-action:none;user-select:none;background:#071a2dcc;border:1px solid #ffffff66;width:68px;height:62px;font-size:23px}
+#controls #nitro{width:84px;font-size:14px;background:#087fcbdd}
+#screen{position:fixed;inset:0;overflow:auto;background:radial-gradient(ellipse at 50% 25%,#174b6a,#07111f 70%);padding:16px}
+.panel{max-width:620px;margin:5vh auto;background:#102238ed;border:1px solid #ffffff2b;border-radius:20px;padding:20px;box-shadow:0 18px 55px #0008}
+h1{margin:0 0 8px;color:#39c4ff;text-align:center;font-size:28px}h2{margin:12px 0;color:#eaf7ff}
+p{color:#c8d9e8;line-height:1.7;text-align:center}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:12px 0}
+#status{text-align:center;color:#ffcf65;min-height:22px;margin:8px}
+#codeRow{display:flex;gap:7px;margin-top:12px}#code{min-width:0;flex:1;padding:12px;border:0;border-radius:10px;background:#eaf4fb;color:#102238}
+#showroom{display:none}#cars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.car{background:#172d44;border:1px solid #ffffff20;border-radius:13px;padding:10px;text-align:center;min-width:0}
+.swatch{height:42px;border-radius:9px;margin-bottom:8px;border:2px solid #ffffff55;position:relative}
+.swatch:after{content:"";position:absolute;left:42%;top:3px;width:16%;height:34px;background:#ffffff55;border-radius:8px}
+.car b{font-size:13px}.car small{display:block;color:#b8cbdc;margin:6px 0;font-size:11px}
+.car button{font-size:12px;padding:8px 10px}
+#back{margin-bottom:8px}
+#resultBox{display:none;position:absolute;inset:0;background:#04101bdc;align-items:center;justify-content:center;padding:18px;text-align:center}
+#resultBox .panel{margin:0}
+@media(min-width:650px){#cars{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<div id="game"><canvas id="road"></canvas></div>
-<div id="hud"><span id="level">مرحله ۱</span><span id="score">امتیاز: ۰</span><span id="speed">سرعت: ۱</span><span id="wallet" class="coins">🪙 ۰</span></div>
-<div id="controls"><button id="left">◀</button><button id="right">▶</button></div>
-
-<div class="panel" id="menu"><div class="card">
-<h1>MXUN RACING 🏁</h1>
-<p style="text-align:center">مسابقه بده، رکورد بزن، سکه جمع کن و از بین ۵۰ ماشین انتخاب کن!</p>
-<div class="coins" style="text-align:center;font-size:20px" id="menuCoins">🪙 ۰ سکه</div>
-<label>نام راننده</label><input id="player" maxlength="16" placeholder="اسم خودت" style="width:100%">
-<label>ماشین انتخابی</label>
-<div class="row"><button class="secondary" id="prev">قبلی</button><div style="text-align:center;padding:10px"><div class="carname" id="carname"></div><div class="small" id="carcolor"></div></div><button class="secondary" id="next">بعدی</button></div>
-<div class="row"><button id="start">🏁 شروع مسابقه</button><button id="shopBtn" class="secondary">🏎️ نمایشگاه ۵۰ ماشین</button></div>
-<label>🎁 کد مخفی</label><div class="codebox"><input id="code" placeholder="کد را وارد کن"><button id="redeem">ثبت کد</button></div>
-<div id="message"></div>
-<p class="small">هر ۶۰ ثانیه سرعت بیشتر می‌شود. هر ۹۰ ثانیه یک مرحله جلو می‌روی و ۵۰ سکه جایزه می‌گیری. اطلاعات روی همین دستگاه ذخیره می‌شود.</p>
-<div class="small" id="bestMenu"></div>
-</div></div>
-
-<div class="panel hidden" id="shop"><div class="card">
-<h1>🏎️ نمایشگاه MXUN</h1><div class="coins" id="shopCoins" style="text-align:center">🪙 ۰</div><div class="small" style="text-align:center;margin:8px">۵۰ ماشین ایرانی و خارجی</div><div id="shopList"></div>
-<button class="secondary" id="closeShop">بازگشت</button></div></div>
-
-<div class="panel hidden" id="end"><div class="card">
-<h1 id="resulttitle">پایان مسابقه</h1><p id="resulttext"></p>
-<div class="row"><button id="again">دوباره بازی کن</button><button class="secondary" id="home">منوی اصلی</button></div>
-</div></div>
-
+<div id="screen">
+ <div id="home" class="panel">
+  <h1>🏁 MXUN RACING</h1>
+  <p>ULTIMATE EDITION<br>مسابقه بده، سکه جمع کن و ماشین‌های افسانه‌ای باز کن!</p>
+  <div class="actions">
+   <button onclick="startRace()">شروع مسابقه</button>
+   <button class="secondary" onclick="showShowroom()">نمایشگاه ماشین‌ها</button>
+  </div>
+  <p id="wallet">🪙 سکه: ۰</p>
+  <div id="codeRow"><input id="code" placeholder="کد مخفی را وارد کن" autocomplete="off"><button onclick="redeem()">ثبت کد</button></div>
+  <div id="status"></div>
+  <p style="font-size:12px">راهنما: با دکمه‌های چپ و راست حرکت کن؛ دکمه نیترو سرعت را زیاد می‌کند.</p>
+ </div>
+ <div id="showroom" class="panel">
+  <button id="back" class="secondary" onclick="closeShowroom()">⬅ بازگشت</button>
+  <h2>🚘 نمایشگاه ماشین‌ها</h2>
+  <p>ماشین‌های قوی‌تر و کمیاب‌تر قیمت بیشتری دارند.</p>
+  <div id="cars"></div>
+ </div>
+</div>
+<div id="game">
+ <canvas id="cv"></canvas>
+ <div id="hud"><span class="pill" id="speed">سرعت: ۰</span><span class="pill" id="score">امتیاز: ۰</span><span class="pill" id="coinsHud">🪙 ۰</span></div>
+ <div id="controls"><button id="left">◀</button><button id="nitro">⚡ نیترو</button><button id="right">▶</button></div>
+ <div id="resultBox"><div class="panel"><h1>💥 تصادف!</h1><p id="resultText"></p><button onclick="startRace()">مسابقه دوباره</button><button class="secondary" onclick="exitRace()">منوی اصلی</button></div></div>
+</div>
 <script>
 (()=>{
-const $=id=>document.getElementById(id),canvas=$('road'),ctx=canvas.getContext('2d');
-const fa=n=>Math.floor(n).toLocaleString('fa-IR');
-const cars=[
-{name:'بوگاتی شیرون',color:'#168cff',paint:'آبی متالیک',price:0},
-{name:'پژو ۲۰۶',color:'#eeeeee',paint:'سفید',price:120},
-{name:'پژو ۲۰۷',color:'#c9d4df',paint:'نقره‌ای',price:180},
-{name:'پژو پارس',color:'#20242b',paint:'مشکی',price:200},
-{name:'پژو ۴۰۵',color:'#f4f4f4',paint:'سفید',price:150},
-{name:'سمند LX',color:'#b7bdc5',paint:'نقره‌ای',price:180},
-{name:'سمند سورن',color:'#182b49',paint:'سرمه‌ای',price:250},
-{name:'دنا پلاس',color:'#111820',paint:'مشکی',price:350},
-{name:'رانا پلاس',color:'#b9c2cb',paint:'خاکستری',price:220},
-{name:'تارا',color:'#243d55',paint:'آبی تیره',price:320},
-{name:'پراید ۱۳۱',color:'#f5f5f5',paint:'سفید',price:80},
-{name:'تیبا ۲',color:'#aeb7c1',paint:'نقره‌ای',price:100},
-{name:'کوییک',color:'#b51f2a',paint:'قرمز',price:160},
-{name:'شاهین',color:'#171b20',paint:'مشکی',price:300},
-{name:'ری‌را',color:'#315c83',paint:'آبی',price:420},
-{name:'آریسان',color:'#eeeeee',paint:'سفید',price:90},
-{name:'پیکان',color:'#d9d0b8',paint:'کرم کلاسیک',price:70},
-{name:'رنو L90',color:'#d4d4d4',paint:'نقره‌ای',price:180},
-{name:'مگان',color:'#202a35',paint:'ذغالی',price:260},
-{name:'زانتیا',color:'#e4e4e4',paint:'سفید',price:210},
-{name:'تویوتا کمری',color:'#b8c5d2',paint:'نقره‌ای',price:450},
-{name:'تویوتا لندکروزر',color:'#263b4c',paint:'آبی تیره',price:900},
-{name:'تویوتا سوپرا',color:'#f04424',paint:'نارنجی قرمز',price:850},
-{name:'نیسان GTR',color:'#30343a',paint:'خاکستری',price:950},
-{name:'نیسان پاترول',color:'#d7d2c5',paint:'کرم',price:650},
-{name:'بنز C کلاس',color:'#c8d2dc',paint:'نقره‌ای',price:600},
-{name:'بنز S کلاس',color:'#111820',paint:'مشکی',price:1100},
-{name:'بنز AMG GT',color:'#b51e28',paint:'قرمز',price:1300},
-{name:'BMW M3',color:'#2876bd',paint:'آبی',price:850},
-{name:'BMW M5',color:'#242a30',paint:'مشکی',price:1050},
-{name:'BMW i8',color:'#e8e8e8',paint:'سفید',price:1200},
-{name:'آئودی R8',color:'#a9b2bd',paint:'نقره‌ای',price:1250},
-{name:'پورشه ۹۱۱',color:'#16bd83',paint:'سبز زمردی',price:1000},
-{name:'پورشه کاین',color:'#1c2028',paint:'مشکی',price:950},
-{name:'لامبورگینی اونتادور',color:'#ffd21c',paint:'زرد اسپرت',price:1500},
-{name:'لامبورگینی هوراکان',color:'#65b84c',paint:'سبز',price:1400},
-{name:'فراری ۴۸۸',color:'#e5232c',paint:'قرمز',price:1450},
-{name:'فراری SF90',color:'#c71925',paint:'قرمز مسابقه‌ای',price:1800},
-{name:'مک‌لارن ۷۲۰S',color:'#ff7a18',paint:'نارنجی',price:1600},
-{name:'مک‌لارن P1',color:'#e7d42a',paint:'زرد',price:1750},
-{name:'فورد موستانگ',color:'#20242b',paint:'مشکی',price:700},
-{name:'شورولت کامارو',color:'#e5b52b',paint:'زرد',price:750},
-{name:'دوج چلنجر',color:'#a51e2b',paint:'قرمز',price:800},
-{name:'شورولت کوروت',color:'#e8e8e8',paint:'سفید',price:1250},
-{name:'استون مارتین',color:'#145b49',paint:'سبز تیره',price:1350},
-{name:'کوئنیگزگ جسکو',color:'#e7e7e7',paint:'سفید',price:2200},
-{name:'پاگانی هوایرا',color:'#a7aab0',paint:'نقره‌ای',price:2300},
-{name:'رولزرویس فانتوم',color:'#171b20',paint:'مشکی',price:1900},
-{name:'تسلا مدل S',color:'#e7e7e7',paint:'سفید',price:900},
-{name:'GTA 6',color:'#b51d35',paint:'قرمز و مشکی الهام‌گرفته از GTA 6',price:0,code:'GTA6'}
+const $=id=>document.getElementById(id);
+const names=[
+'پراید ۱۳۱','پژو ۲۰۶','پژو پارس','سمند سورن','دنا پلاس','تارا','شاهین','رانا پلاس','تیبا ۲','کوییک',
+'ری‌را','پیکان','پژو ۲۰۷','ال۹۰','نیسان آبی','بنز C کلاس','بنز E کلاس','بنز S کلاس','BMW M2','BMW M3',
+'BMW M5','BMW i8','Audi R8','Audi RS7','Porsche 911','Porsche Taycan','Lamborghini Huracan','Lamborghini Aventador','Ferrari 488','Ferrari F8',
+'Bugatti Veyron','Bugatti Chiron','Nissan GTR','Toyota Supra','Mazda RX7','Ford Mustang','Chevrolet Camaro','Dodge Charger','Tesla Model S','Range Rover',
+'Jeep Wrangler','Volkswagen Golf R','Honda Civic Type R','Subaru WRX','Mitsubishi Evo','McLaren P1','Koenigsegg Jesko','Pagani Huayra','GTA 6 Shadow','MXUN Xtreme'
 ];
-let coins=+(localStorage.getItem('mxun_coins')||0);
-let owned=JSON.parse(localStorage.getItem('mxun_owned')||'[0]');
-let used=JSON.parse(localStorage.getItem('mxun_codes')||'[]');
-let carIndex=0,active=false,score=0,level=1,lane=1,traffic=[],last=0,spawn=0,roadOffset=0,elapsed=0,raf=0,playerName='راننده',speedLevel=1;
-function save(){localStorage.setItem('mxun_coins',coins);localStorage.setItem('mxun_owned',JSON.stringify(owned));localStorage.setItem('mxun_codes',JSON.stringify(used));wallet()}
-function wallet(){$('menuCoins').textContent='🪙 '+fa(coins)+' سکه';$('shopCoins').textContent='🪙 '+fa(coins)+' سکه';$('wallet').textContent='🪙 '+fa(coins)}
-function has(i){return owned.includes(i)}
-function setCar(){if(!has(carIndex))carIndex=owned[0]||0;$('carname').textContent=cars[carIndex].name;$('carcolor').textContent=cars[carIndex].paint}
-function cycle(d){let p=owned.indexOf(carIndex);carIndex=owned[(p+d+owned.length)%owned.length];setCar()}
-$('prev').onclick=()=>cycle(-1);$('next').onclick=()=>cycle(1);
-function showShop(){
- $('shopList').innerHTML='';
- cars.forEach((c,i)=>{
-  let el=document.createElement('div');el.className='shopitem';
-  let action=has(i)?'<button data-use="'+i+'">انتخاب</button>':c.code?'<span class="pill">🔒 ماشین ویژه</span>':'<button data-buy="'+i+'">خرید '+fa(c.price)+' 🪙</button>';
-  el.innerHTML='<div class="top"><b>'+c.name+'</b><span class="pill">'+(has(i)?'خریداری‌شده':c.code?'ویژه':fa(c.price)+' سکه')+'</span></div><div class="small" style="margin:7px 0">'+c.paint+'</div>'+action;
-  $('shopList').appendChild(el)
- });
- $('shopList').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{carIndex=+b.dataset.use;setCar();$('shop').classList.add('hidden')});
- $('shopList').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{let i=+b.dataset.buy,c=cars[i];if(coins<c.price){alert('سکه کافی نداری!');return}coins-=c.price;owned.push(i);save();carIndex=i;setCar();showShop()});
-}
-$('shopBtn').onclick=()=>{showShop();$('shop').classList.remove('hidden')};$('closeShop').onclick=()=>$('shop').classList.add('hidden');
+const palette=['#d9e1e8','#e33c36','#1678c8','#f4bd28','#36a66b','#e8e8e8','#913ac0','#f17c38','#222831','#14b8a6'];
+const cars=names.map((name,i)=>({name,color:palette[i%palette.length],price:i===0?0:Math.round(100*Math.pow(1.115,i)),code:i===48?'GTA6':i===49?'MXUN777':''}));
+const rewards={
+ MXUN:{coins:250},RACING:{coins:100},VIP:{coins:500},GOLD:{coins:300},DRIFT:{coins:200},SUPER:{coins:1000},
+ DARKMX:{theme:true},GODMODE:{car:46},NITROX:{nitro:true},SHADOW:{car:48},POLICE:{car:14},
+ HYPER:{car:45},DRAGON:{paint:'#9c36d5'},RAINBOW:{rainbow:true},MILLION:{coins:10000},
+ GHOST:{car:47},MXUN777:{car:49},GTA6:{car:48}
+};
+let coins=+(localStorage.mxunCoins||0),owned=JSON.parse(localStorage.mxunOwned||'[0]'),used=JSON.parse(localStorage.mxunUsed||'[]');
+let selected=+(localStorage.mxunSelected||0),theme=localStorage.mxunTheme||'normal',specialPaint=localStorage.mxunPaint||'';
+let nitroUnlocked=localStorage.mxunNitro==='1';
+function save(){localStorage.mxunCoins=coins;localStorage.mxunOwned=JSON.stringify([...new Set(owned)]);localStorage.mxunUsed=JSON.stringify(used);localStorage.mxunSelected=selected;localStorage.mxunTheme=theme;localStorage.mxunPaint=specialPaint;localStorage.mxunNitro=nitroUnlocked?'1':'0';updateWallet()}
+function updateWallet(){$('wallet').textContent='🪙 سکه: '+coins.toLocaleString('fa-IR');$('coinsHud').textContent='🪙 '+coins.toLocaleString('fa-IR')}
+function say(t){$('status').textContent=t}
 function redeem(){
- let code=$('code').value.trim().toUpperCase();if(!code){$('message').textContent='اول کد را بنویس!';return}
- if(used.includes(code)){$('message').textContent='این کد قبلاً استفاده شده!';return}
- const prize={MXUN:250,RACING:100,VIP:500,GOLD:300,DRIFT:200,SUPER:1000};
- if(code==='DARKMX'){
-  document.body.classList.add('dark');localStorage.setItem('mxun_dark','1');
-  $('message').textContent='🖤 تم سیاه منو فعال شد!';
- }else if(code==='GTA6'){
-  const i=cars.findIndex(c=>c.code==='GTA6');if(i>=0&&!has(i))owned.push(i);
-  $('message').textContent='🏎️ ماشین GTA 6 آزاد شد!';
- }else if(Object.prototype.hasOwnProperty.call(prize,code)){
-  coins+=prize[code];$('message').textContent='🎉 '+fa(prize[code])+' سکه گرفتی!';
- }else{$('message').textContent='کد اشتباه است!';return}
- used.push(code);save();$('code').value='';setCar();
+ let c=$('code').value.trim().toUpperCase(),r=rewards[c];
+ if(!r){say('این کد معتبر نیست!');return}
+ if(used.includes(c)){say('این کد قبلاً استفاده شده!');return}
+ if(r.coins)coins+=r.coins;
+ if(r.car!==undefined){owned.push(r.car);selected=r.car}
+ if(r.theme){theme='dark';document.body.style.background='#02050a'}
+ if(r.nitro)nitroUnlocked=true;
+ if(r.paint)specialPaint=r.paint;
+ if(r.rainbow)specialPaint='rainbow';
+ used.push(c);save();$('code').value='';say('🎉 کد فعال شد! جایزه به حسابت اضافه شد.');renderCars()
 }
-$('redeem').onclick=redeem;$('code').addEventListener('keydown',e=>{if(e.key==='Enter')redeem()});
-function resize(){let d=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);resize();
-function drawCar(x,y,color,scale=1,highlight=false){
- ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
- ctx.fillStyle='#080b10';ctx.beginPath();ctx.roundRect(-17,-25,34,52,9);ctx.fill();
- ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-14,-27,28,54,8);ctx.fill();
- ctx.fillStyle='#9bdcf5';ctx.beginPath();ctx.roundRect(-10,-18,20,12,4);ctx.fill();
- ctx.fillStyle='#25394a';ctx.beginPath();ctx.roundRect(-10,5,20,11,3);ctx.fill();
- ctx.fillStyle='#111';ctx.fillRect(-18,-17,4,12);ctx.fillRect(14,-17,4,12);ctx.fillRect(-18,8,4,12);ctx.fillRect(14,8,4,12);
- ctx.fillStyle='#fff';ctx.fillRect(-10,-26,6,3);ctx.fillRect(4,-26,6,3);
- if(highlight){ctx.fillStyle='#111';ctx.fillRect(-2,-25,4,50)}
- ctx.restore();
+function showShowroom(){$('home').style.display='none';$('showroom').style.display='block';renderCars()}
+function closeShowroom(){$('showroom').style.display='none';$('home').style.display='block'}
+function renderCars(){
+ $('cars').innerHTML=cars.map((c,i)=>{
+  let isOwned=owned.includes(i),isSecret=!!c.code;
+  let paint=c.color;
+  return `<div class="car"><div class="swatch" style="background:${paint}"></div><b>${c.name}</b><small>${isOwned?(selected===i?'انتخاب شده':'خریداری شده'):isSecret?'ماشین ویژه':'قیمت: '+c.price.toLocaleString('fa-IR')+' سکه'}</small>${isOwned?`<button onclick="selectCar(${i})">${selected===i?'انتخاب شده':'انتخاب ماشین'}</button>`:!isSecret?`<button onclick="buyCar(${i})">خرید</button>`:''}</div>`
+ }).join('')
 }
-function draw(){
- let w=innerWidth,h=innerHeight;ctx.clearRect(0,0,w,h);
- ctx.fillStyle='#28633d';ctx.fillRect(0,0,w,h);
- let roadW=Math.min(w*.78,440),left=(w-roadW)/2;
- ctx.fillStyle='#343b45';ctx.fillRect(left,0,roadW,h);
- ctx.fillStyle='#fff';ctx.fillRect(left+8,0,4,h);ctx.fillRect(left+roadW-12,0,4,h);
- ctx.strokeStyle='#f7f7f7';ctx.lineWidth=4;ctx.setLineDash([32,28]);ctx.lineDashOffset=-roadOffset;
- ctx.beginPath();ctx.moveTo(left+roadW/3,h);ctx.lineTo(left+roadW/3,0);ctx.moveTo(left+roadW*2/3,h);ctx.lineTo(left+roadW*2/3,0);ctx.stroke();ctx.setLineDash([]);
- traffic.forEach(o=>drawCar(left+roadW*(o.lane+.5)/3,o.y,o.color,.88));
- drawCar(left+roadW*(lane+.5)/3,h-105,cars[carIndex].color,1,carIndex===49);
+window.showShowroom=showShowroom;window.closeShowroom=closeShowroom;
+window.selectCar=i=>{if(!owned.includes(i))return;selected=i;save();renderCars();say('ماشین انتخاب شد: '+cars[i].name)};
+window.buyCar=i=>{let c=cars[i];if(coins<c.price){say('سکه کافی نیست!');return}coins-=c.price;owned.push(i);selected=i;save();renderCars();say(c.name+' خریداری شد!')};
+window.redeem=redeem;
+let canvas=$('cv'),ctx=canvas.getContext('2d'),W=0,H=0,dpr=1,playing=false,last=0,elapsed=0,score=0,playerX=0,traffic=[],steer=0,nitro=false,raf=0,roadOffset=0,audio=null;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);
+function soundCrash(){
+ try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();let dur=.48,n=audio.sampleRate*dur,b=audio.createBuffer(1,n,audio.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++){let t=i/n;d[i]=(Math.random()*2-1)*Math.pow(1-t,2)*.75}let src=audio.createBufferSource(),gain=audio.createGain(),filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=900;gain.gain.setValueAtTime(.9,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.01,audio.currentTime+dur);src.buffer=b;src.connect(filter);filter.connect(gain);gain.connect(audio.destination);src.start()}catch(e){}
 }
-function spawnCar(){traffic.push({lane:Math.floor(Math.random()*3),y:-70,color:['#f33','#ffad28','#8c6cff','#eee','#32c7a5'][Math.floor(Math.random()*5)]})}
-function hud(){
- $('score').textContent='امتیاز: '+fa(score);
- $('level').textContent='مرحله '+fa(level);
- $('speed').textContent='سرعت: '+fa(speedLevel);
- wallet()
+function startRace(){
+ $('screen').style.display='none';$('game').style.display='block';$('resultBox').style.display='none';resize();
+ playing=true;elapsed=0;score=0;playerX=0;traffic=[];last=performance.now();roadOffset=0;
+ for(let i=0;i<5;i++)traffic.push({lane:Math.random()*1.5-.75,z:.25+i*.18,color:['#e53e3e','#f5c542','#39a4e8','#eeeeee'][i%4]});
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)
 }
-function loop(t){
- if(!active)return;
- let dt=Math.min((t-last)/1000||0,.04);last=t;elapsed+=dt;
- speedLevel=1+Math.floor(elapsed/60);
- let speed=210+speedLevel*48;
- roadOffset+=dt*speed;score+=dt*10;
- spawn-=dt;
- if(spawn<=0){spawnCar();spawn=Math.max(.38,1.25-(speedLevel*.045))}
- traffic.forEach(o=>o.y+=dt*speed);
- traffic=traffic.filter(o=>o.y<innerHeight+75);
- let next=1+Math.floor(elapsed/90);
- if(next>level){coins+=(next-level)*50;level=next;save();$('message').textContent='🎉 مرحله جدید! ۵۰ سکه جایزه گرفتی!'}
- let roadW=Math.min(innerWidth*.78,440),left=(innerWidth-roadW)/2;
- let px=left+roadW*(lane+.5)/3,py=innerHeight-105;
- for(let o of traffic){let ox=left+roadW*(o.lane+.5)/3;if(Math.abs(o.y-py)<43&&Math.abs(ox-px)<roadW/5){finish();return}}
- hud();draw();raf=requestAnimationFrame(loop)
+function endRace(){
+ if(!playing)return;playing=false;soundCrash();let earned=Math.floor(score/10);coins+=earned;save();
+ $('resultText').textContent='امتیاز: '+Math.floor(score)+' | جایزه: '+earned+' سکه';$('resultBox').style.display='flex'
 }
-function start(){
- cancelAnimationFrame(raf);playerName=$('player').value.trim()||'راننده';
- score=0;level=1;lane=1;traffic=[];spawn=0;elapsed=0;speedLevel=1;active=true;last=performance.now();
- $('menu').classList.add('hidden');$('shop').classList.add('hidden');$('end').classList.add('hidden');
- $('hud').style.display='flex';$('controls').style.display='flex';draw();raf=requestAnimationFrame(loop)
+function exitRace(){$('resultBox').style.display='none';$('game').style.display='none';$('screen').style.display='block';$('home').style.display='block';$('showroom').style.display='none';updateWallet()}
+window.startRace=startRace;window.exitRace=exitRace;
+function poly(points,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();ctx.fill()}
+function roadAt(y){let t=(y/H);let half= W*(.055+.42*t);return {cx:W/2,half}}
+function drawCar(x,y,w,h,color,player=false){
+ // سایه
+ ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(x,y+h*.32,w*.7,h*.52,0,0,Math.PI*2);ctx.fill();
+ // بدنه از نمای پشت
+ poly([[x-w*.48,y-h*.28],[x-w*.38,y-h*.48],[x-w*.25,y-h*.55],[x+w*.25,y-h*.55],[x+w*.38,y-h*.48],[x+w*.48,y-h*.28],[x+w*.42,y+h*.48],[x-w*.42,y+h*.48]],color);
+ // سقف و شیشه عقب
+ poly([[x-w*.27,y-h*.22],[x-w*.20,y-h*.43],[x+w*.20,y-h*.43],[x+w*.27,y-h*.22]],'#172c3c');
+ poly([[x-w*.34,y-h*.12],[x-w*.30,y+h*.12],[x+w*.30,y+h*.12],[x+w*.34,y-h*.12]],'#28495c');
+ // چراغ ها
+ ctx.fillStyle='#ff3030';ctx.fillRect(x-w*.39,y+h*.25,w*.19,h*.09);ctx.fillRect(x+w*.20,y+h*.25,w*.19,h*.09);
+ ctx.fillStyle='#14191f';ctx.fillRect(x-w*.52,y-h*.25,w*.12,h*.3);ctx.fillRect(x+w*.40,y-h*.25,w*.12,h*.3);
+ if(player){ctx.fillStyle='#fff';ctx.fillRect(x-w*.13,y+h*.38,w*.26,h*.035)}
 }
-function finish(){
- active=false;cancelAnimationFrame(raf);$('hud').style.display='none';$('controls').style.display='none';
- let best=+(localStorage.getItem('mxun_best')||0),record=score>best;
- if(record)localStorage.setItem('mxun_best',Math.floor(score));
- $('resulttitle').textContent=record?'رکورد جدید! 🏆':'مسابقه تموم شد';
- $('resulttext').textContent=playerName+'، امتیاز: '+fa(score)+' | مرحله: '+fa(level)+' | سرعت: '+fa(speedLevel)+' | سکه‌ها: '+fa(coins);
- $('end').classList.remove('hidden')
+function drawWorld(dt){
+ let sky=ctx.createLinearGradient(0,0,0,H*.52);sky.addColorStop(0,'#4e9dc5');sky.addColorStop(1,'#c7e4ed');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.53);
+ ctx.fillStyle='#315b49';ctx.fillRect(0,H*.42,W,H*.58);
+ // شهر دوردست
+ for(let i=0;i<18;i++){let bw=18+(i%4)*9,bh=35+(i*17%65),x=i*W/17;ctx.fillStyle=i%2?'#526a78':'#657e8a';ctx.fillRect(x,H*.42-bh,bw,bh);ctx.fillStyle='#d5e8e7';for(let yy=H*.42-bh+8;yy<H*.42-5;yy+=13)for(let xx=x+5;xx<x+bw-4;xx+=11)ctx.fillRect(xx,yy,4,5)}
+ let horizon=H*.42;poly([[W*.43,horizon],[W*.57,horizon],[W*1.12,H],[W*-.12,H]],'#343b43');
+ // حاشیه و خطوط
+ let roadW=(y)=>W*(.14+.52*((y-horizon)/(H-horizon)));
+ ctx.strokeStyle='#f6f1dc';ctx.lineWidth=3;
+ for(let side of [-1,1]){ctx.beginPath();ctx.moveTo(W/2+side*roadW(horizon)/2,horizon);ctx.lineTo(W/2+side*roadW(H)/2,H);ctx.stroke()}
+ roadOffset=(roadOffset+dt*(nitro?1.7:1))%1;
+ for(let i=0;i<12;i++){let z=((i/12+roadOffset)%1),y=horizon+z*(H-horizon),rw=roadW(y);let dashH=5+z*28;ctx.fillStyle='#f5f0d7';ctx.fillRect(W/2-2,y,rw*0.012,dashH)}
+ // نرده کنار جاده
+ for(let side of [-1,1])for(let i=0;i<9;i++){let z=((i/9+roadOffset*.7)%1),y=horizon+z*(H-horizon),rw=roadW(y);ctx.fillStyle='#d6d9d9';ctx.fillRect(W/2+side*(rw/2+8+z*15),y,3+z*3,3+z*5)}
 }
-function steer(d){if(active)lane=Math.max(0,Math.min(2,lane+d))}
-$('left').onpointerdown=()=>steer(-1);$('right').onpointerdown=()=>steer(1);
-addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')steer(-1);if(e.key==='ArrowRight'||e.key==='d')steer(1)});
-$('start').onclick=start;$('again').onclick=start;
-$('home').onclick=()=>{$('end').classList.add('hidden');$('menu').classList.remove('hidden');$('bestMenu').textContent='رکورد این دستگاه: '+fa(+(localStorage.getItem('mxun_best')||0))};
-if(localStorage.getItem('mxun_dark')==='1')document.body.classList.add('dark');
-setCar();wallet();$('bestMenu').textContent='رکورد این دستگاه: '+fa(+(localStorage.getItem('mxun_best')||0));draw();
+function project(lane,z){let y=H*.43+z*H*.56;let rw=W*(.14+.52*z);return {x:W/2+lane*rw*.42,y,scale:.25+z*1.2}}
+function loop(now){
+ if(!playing)return;let dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;
+ let base=240+Math.min(elapsed*3,180),speed=base*(nitro?1.65:1),flow=speed/260;
+ drawWorld(dt);
+ // traffic moves toward camera
+ for(let t of traffic){t.z+=dt*flow*.22;if(t.z>1.05){t.z=.12-Math.random()*.2;t.lane=Math.random()*1.55-.775;score+=5}}
+ if(traffic.length<5&&Math.random()<dt*.5)traffic.push({lane:Math.random()*1.5-.75,z:.1,color:'#'+Math.floor(Math.random()*0xffffff).toString(16).padStart(6,'0')});
+ traffic=traffic.filter(t=>t.z<1.12);
+ for(let t of traffic.sort((a,b)=>a.z-b.z)){let p=project(t.lane,t.z),w=20+p.scale*30,h=34+p.scale*45;drawCar(p.x,p.y,w,h,t.color)}
+ playerX=Math.max(-.85,Math.min(.85,playerX+steer*dt*1.8));
+ let px=W/2+playerX*W*.24,py=H*.83,pw=Math.max(42,W*.105),ph=pw*1.45;
+ drawCar(px,py,pw,ph,specialPaint==='rainbow'?`hsl(${(now/8)%360},85%,55%)`:specialPaint||cars[selected].color,true);
+ // collision check
+ for(let t of traffic){if(t.z>.82&&Math.abs(t.lane-playerX)<.22){endRace();return}}
+ score+=dt*(nitro?15:8);
+ $('speed').textContent='سرعت: '+Math.floor(speed/4).toLocaleString('fa-IR');
+ $('score').textContent='امتیاز: '+Math.floor(score).toLocaleString('fa-IR');
+ $('coinsHud').textContent='🪙 '+coins.toLocaleString('fa-IR');
+ raf=requestAnimationFrame(loop)
+}
+function bindHold(id,val){let b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();if(id==='nitro')nitro=true;else steer=val});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{if(id==='nitro')nitro=false;else if(steer===val)steer=0}))}
+bindHold('left',-1);bindHold('right',1);bindHold('nitro',0);
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')steer=-1;if(e.key==='ArrowRight'||e.key==='d')steer=1;if(e.code==='Space')nitro=true});
+window.addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))steer=0;if(e.code==='Space')nitro=false});
+updateWallet();renderCars();
 })();
 </script>
 </body>
